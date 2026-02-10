@@ -1,0 +1,60 @@
+# Quant Expert specific
+
+# Trading data
+data/
+market_data/
+*.csv
+*.h5
+*.hdf5
+
+# Backtesting results
+backtest_results/
+portfolio_data/
+*.pkl
+*.pickle
+
+# Models
+models/
+checkpoints/
+*.joblib
+*.pkl
+
+# Research notebooks
+.ipynb_checkpoints/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+
+# Database
+*.db
+*.sqlite
+dump.rdb
+
+# API credentials (NEVER commit!)
+.env
+.env.local
+credentials/
+api_keys.txt
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+
+# Build
+build/
+dist/
