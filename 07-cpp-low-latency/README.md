@@ -5,6 +5,7 @@ Ultra-low latency trading components implemented in modern C++20.
 ## Overview
 
 This project focuses on performance-critical components:
+
 - Lock-free data structures
 - SPSC/MPMC queues
 - Order book implementation
@@ -14,12 +15,14 @@ This project focuses on performance-critical components:
 ## Features
 
 ### Core Components
+
 - **Lock-free Queue**: SPSC queue with cache-line optimization
 - **Order Book**: L3 order book with O(1) best bid/ask
 - **Matching Engine**: Price-time priority matching
 - **Memory Pool**: Pre-allocated memory for zero-allocation trading
 
 ### Performance Techniques
+
 - Cache-line alignment
 - Branch prediction hints
 - Prefetching

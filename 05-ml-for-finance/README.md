@@ -1,4 +1,5 @@
 # Machine Learning for Finance
+
 ## Sub-project 05 of Quant Expert
 
 A comprehensive Python library implementing machine learning techniques for quantitative finance.
@@ -6,6 +7,7 @@ A comprehensive Python library implementing machine learning techniques for quan
 ## Overview
 
 This module covers:
+
 - Supervised Learning (regression, classification)
 - Unsupervised Learning (clustering, dimensionality reduction)
 - Deep Learning (LSTM, Transformers for time series)
@@ -23,6 +25,7 @@ pip install -e .
 ## Dependencies
 
 All free/open-source:
+
 - scikit-learn: Traditional ML algorithms
 - TensorFlow/Keras: Deep learning (free, open-source)
 - PyTorch: Alternative deep learning framework
@@ -68,6 +71,7 @@ All free/open-source:
 ### 4. Deep Learning
 
 **LSTM for Time Series:**
+
 ```python
 from ml_finance.deep import LSTMPredictor
 
@@ -123,6 +127,7 @@ predictions = model.predict(X_test)
 ## Cross-Validation for Finance
 
 **Walk-Forward Validation:**
+
 ```
 Train: [1 2 3 4 5] Test: [6]
 Train: [1 2 3 4 5 6] Test: [7]
@@ -130,9 +135,11 @@ Train: [1 2 3 4 5 6 7] Test: [8]
 ```
 
 **Purged K-Fold:**
+
 Prevents leakage by removing samples close to test set.
 
 **Combinatorial Purged CV:**
+
 Multiple test sets, all purged.
 
 ## Model Interpretability
@@ -144,16 +151,20 @@ Multiple test sets, all purged.
 ## Mathematical Foundations
 
 ### Regularization
+
 - **Ridge (L2)**: $\min \|y - X\beta\|^2 + \lambda\|\beta\|_2^2$
 - **Lasso (L1)**: $\min \|y - X\beta\|^2 + \lambda\|\beta\|_1$
 - **Elastic Net**: Combination of L1 and L2
 
 ### Neural Networks
+
 - Forward propagation: $a^{[l]} = g(W^{[l]}a^{[l-1]} + b^{[l]})$
 - Backpropagation: Gradient computation via chain rule
 
 ### LSTM
+
 Gates control information flow:
+
 - Forget gate: What to remove
 - Input gate: What to add
 - Output gate: What to output

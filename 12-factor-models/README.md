@@ -5,6 +5,7 @@ Multi-factor models for systematic investing and risk decomposition.
 ## Overview
 
 Factor investing and factor-based risk analysis:
+
 - CAPM, Fama-French, Carhart
 - Statistical factor models (PCA)
 - Factor construction
@@ -13,12 +14,14 @@ Factor investing and factor-based risk analysis:
 ## Features
 
 ### Standard Factor Models
+
 - CAPM (Market factor)
 - Fama-French 3-factor (Market, SMB, HML)
 - Carhart 4-factor (+ Momentum)
 - Fama-French 5-factor (+ RMW, CMA)
 
 ### Factor Construction
+
 - Value factors (P/E, P/B, EV/EBITDA)
 - Momentum factors (1M, 3M, 12M)
 - Quality factors (ROE, profitability)
@@ -26,6 +29,7 @@ Factor investing and factor-based risk analysis:
 - Low volatility factors
 
 ### Statistical Models
+
 - PCA-based factor extraction
 - Factor rotation
 - Factor stability analysis

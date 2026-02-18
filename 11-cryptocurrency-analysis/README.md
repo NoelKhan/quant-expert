@@ -5,6 +5,7 @@ Crypto-specific quantitative analysis and trading strategies.
 ## Overview
 
 Cryptocurrency markets have unique characteristics:
+
 - 24/7 trading
 - High volatility
 - Cross-exchange arbitrage
@@ -13,18 +14,21 @@ Cryptocurrency markets have unique characteristics:
 ## Features
 
 ### Market Analysis
+
 - Exchange data aggregation
 - Order book analysis
 - Funding rate analytics
 - Liquidation tracking
 
 ### On-Chain Analytics
+
 - Wallet clustering
 - Transaction flow analysis
 - DeFi protocol analytics
 - Network metrics
 
 ### Trading Strategies
+
 - Arbitrage detection
 - Market making
 - Momentum strategies

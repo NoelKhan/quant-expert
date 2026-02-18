@@ -5,6 +5,7 @@ Interactive exploration of option sensitivities (Greeks).
 ## Overview
 
 This project provides deep understanding of:
+
 - Delta, Gamma, Vega, Theta, Rho
 - Higher-order Greeks
 - Greek dynamics over time
@@ -13,6 +14,7 @@ This project provides deep understanding of:
 ## Features
 
 ### Core Greeks
+
 - **Delta**: First derivative w.r.t. spot price
 - **Gamma**: Second derivative w.r.t. spot price
 - **Vega**: Sensitivity to volatility
@@ -20,6 +22,7 @@ This project provides deep understanding of:
 - **Rho**: Sensitivity to interest rate
 
 ### Higher-Order Greeks
+
 - **Vanna**: ∂²V/∂S∂σ (Delta sensitivity to volatility)
 - **Volga/Vomma**: ∂²V/∂σ² (Vega convexity)
 - **Charm**: ∂Δ/∂t (Delta decay)
@@ -27,6 +30,7 @@ This project provides deep understanding of:
 - **Color**: ∂Γ/∂t (Gamma decay)
 
 ### Visualization
+
 - Greek surfaces
 - Sensitivity analysis
 - P&L decomposition

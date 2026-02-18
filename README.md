@@ -82,26 +82,31 @@ cd quant-expert
 ## 📚 Learning Paths
 
 ### Path 1: Foundations (Weeks 1-4)
+
 1. `01-python-quant-core/` - Basic pricing and portfolio theory
 2. `09-options-greeks-lab/` - Understanding sensitivities
 3. `10-fixed-income/` - Bond mathematics
 
 ### Path 2: Statistical Analysis (Weeks 5-8)
+
 1. `04-time-series-analysis/` - ARIMA, GARCH modeling
 2. `08-r-statistical-analysis/` - Regression, econometrics
 3. `12-factor-models/` - CAPM and multi-factor models
 
 ### Path 3: Algorithmic Trading (Weeks 9-12)
+
 1. `02-algo-trading-engine/` - Build your first backtest
 2. `05-ml-for-finance/` - ML predictions
 3. `13-risk-management/` - VaR, stress testing
 
 ### Path 4: Advanced/Production (Weeks 13-16)
+
 1. `03-math-foundations/` - Julia stochastic calculus
 2. `15-stochastic-calculus/` - SDE simulation
 3. `14-monte-carlo-lab/` - Advanced MC methods
 
 ### Path 5: High-Performance (Weeks 17-20)
+
 1. `06-rust-high-performance/` - Parallel computing
 2. `07-cpp-low-latency/` - Lock-free programming
 3. `16-haskell-derivatives/` - Functional approach
@@ -109,6 +114,7 @@ cd quant-expert
 ## 📖 Key Concepts Covered
 
 ### Mathematics
+
 - Linear Algebra (matrices, eigenvalues, SVD)
 - Stochastic Calculus (Brownian motion, Itô's lemma)
 - Probability Theory (distributions, measure theory)
@@ -116,6 +122,7 @@ cd quant-expert
 - Optimization (convex, quadratic programming)
 
 ### Finance
+
 - Modern Portfolio Theory (Markowitz, CAPM)
 - Options Pricing (Black-Scholes, binomial trees)
 - Fixed Income (bonds, yield curves, duration)
@@ -123,6 +130,7 @@ cd quant-expert
 - Market Microstructure (order books, HFT)
 
 ### Programming
+
 - Object-Oriented Design Patterns
 - Functional Programming Paradigms
 - Concurrent/Parallel Computing

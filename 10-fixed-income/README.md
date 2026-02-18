@@ -5,6 +5,7 @@ Comprehensive fixed income analysis: bonds, yield curves, and interest rate deri
 ## Overview
 
 This project covers:
+
 - Bond pricing and analytics
 - Yield curve construction
 - Duration and convexity
@@ -13,6 +14,7 @@ This project covers:
 ## Features
 
 ### Bond Analytics
+
 - Bond pricing (bullet, amortizing, callable)
 - Yield to maturity calculation
 - Duration (Macaulay, Modified, Effective)
@@ -20,12 +22,14 @@ This project covers:
 - DV01 (Dollar Value of 01)
 
 ### Yield Curves
+
 - Bootstrapping
 - Nelson-Siegel model
 - Svensson model
 - Cubic spline interpolation
 
 ### Interest Rate Derivatives
+
 - Swaps pricing
 - Forward rate agreements
 - Caps and floors (Black model)
