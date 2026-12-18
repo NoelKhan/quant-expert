@@ -7,9 +7,7 @@ backtest walk-forward, execution quality, portfolio optimisation.
 
 import numpy as np
 import matplotlib.pyplot as plt
-import matplotlib.gridspec as gridspec
 from scipy import stats
-from collections import defaultdict
 
 rng = np.random.RandomState(70)
 
@@ -17,11 +15,9 @@ rng = np.random.RandomState(70)
 # SECTION 1 — Strategy Performance Dashboard
 # ─────────────────────────────────────────────
 
+
 def section1_strategy_performance():
-    strategies = [
-        "Momentum", "Mean-Reversion", "Stat-Arb", "ML-Ensemble",
-        "VWAP Trend", "Options-Delta"
-    ]
+    strategies = ["Momentum", "Mean-Reversion", "Stat-Arb", "ML-Ensemble", "VWAP Trend", "Options-Delta"]
     sharpe = [1.82, 1.45, 2.10, 2.34, 1.67, 1.93]
     annual_return = [0.284, 0.191, 0.312, 0.358, 0.243, 0.298]
     max_drawdown = [-0.142, -0.098, -0.087, -0.112, -0.134, -0.078]
@@ -62,15 +58,20 @@ def section1_strategy_performance():
 
     # Max drawdown bar
     ax = axes[1, 0]
-    bars = ax.bar(range(len(strategies)), [abs(d) for d in max_drawdown],
-                  color=colors, alpha=0.85)
+    bars = ax.bar(range(len(strategies)), [abs(d) for d in max_drawdown], color=colors, alpha=0.85)
     ax.set_xticks(range(len(strategies)))
     ax.set_xticklabels(strategies, rotation=30, ha="right", fontsize=9)
     ax.set_ylabel("Max Drawdown (%)")
     ax.set_title("Maximum Drawdown by Strategy")
     for bar, val in zip(bars, max_drawdown):
-        ax.text(bar.get_x() + bar.get_width()/2, bar.get_height() + 0.002,
-                f"{val * 100:.1f}%", ha="center", va="bottom", fontsize=8)
+        ax.text(
+            bar.get_x() + bar.get_width() / 2,
+            bar.get_height() + 0.002,
+            f"{val * 100:.1f}%",
+            ha="center",
+            va="bottom",
+            fontsize=8,
+        )
     ax.grid(True, alpha=0.3, axis="y")
 
     # Win rate
@@ -92,21 +93,31 @@ def section1_strategy_performance():
 # SECTION 2 — Order-Book Depth & Market Impact
 # ─────────────────────────────────────────────
 
+
 def section2_order_book():
     price_levels = np.arange(99.5, 100.5, 0.1)
-    bid_depth = rng.exponential(1500, len(price_levels)//2)[::-1]
-    ask_depth = rng.exponential(1500, len(price_levels) - len(price_levels)//2)
+    bid_depth = rng.exponential(1500, len(price_levels) // 2)[::-1]
+    ask_depth = rng.exponential(1500, len(price_levels) - len(price_levels) // 2)
 
     trade_sizes = np.array([100, 500, 1000, 5000, 10000, 50000])
     market_impact_bps = 0.5 + 0.0004 * trade_sizes + rng.normal(0, 0.3, len(trade_sizes))
 
     hours = np.arange(9.5, 16.5, 0.5)
-    bid_ask_spread = 0.8 + 2.5 * np.exp(-0.5 * ((hours - 9.5) / 0.8)**2) + \
-                    1.2 * np.exp(-0.5 * ((hours - 15.5) / 0.5)**2) + \
-                    rng.normal(0, 0.1, len(hours))
+    bid_ask_spread = (
+        0.8
+        + 2.5 * np.exp(-0.5 * ((hours - 9.5) / 0.8) ** 2)
+        + 1.2 * np.exp(-0.5 * ((hours - 15.5) / 0.5) ** 2)
+        + rng.normal(0, 0.1, len(hours))
+    )
 
-    fill_rates = {"Market": 0.998, "Limit (1bp)": 0.743, "Limit (2bp)": 0.621,
-                  "Limit (5bp)": 0.412, "TWAP": 0.989, "VWAP": 0.994}
+    fill_rates = {
+        "Market": 0.998,
+        "Limit (1bp)": 0.743,
+        "Limit (2bp)": 0.621,
+        "Limit (5bp)": 0.412,
+        "TWAP": 0.989,
+        "VWAP": 0.994,
+    }
 
     fig, axes = plt.subplots(2, 2, figsize=(14, 10))
     fig.suptitle("Order-Book Depth & Market Impact Analysis", fontsize=14, fontweight="bold")
@@ -124,8 +135,7 @@ def section2_order_book():
 
     ax = axes[0, 1]
     ax.plot(trade_sizes, market_impact_bps, "s-", color="#9C27B0", lw=2, ms=8)
-    ax.fill_between(trade_sizes, market_impact_bps - 0.5, market_impact_bps + 0.5,
-                    alpha=0.2, color="#9C27B0")
+    ax.fill_between(trade_sizes, market_impact_bps - 0.5, market_impact_bps + 0.5, alpha=0.2, color="#9C27B0")
     ax.set_xscale("log")
     ax.set_xlabel("Order Size (shares, log scale)")
     ax.set_ylabel("Market Impact (bps)")
@@ -164,6 +174,7 @@ def section2_order_book():
 # SECTION 3 — Risk Metrics & Greeks
 # ─────────────────────────────────────────────
 
+
 def section3_risk_metrics():
     np.random.seed(70)
     n_days = 252
@@ -172,16 +183,16 @@ def section3_risk_metrics():
 
     # VaR / CVaR at different confidence levels
     conf_levels = [0.90, 0.95, 0.99, 0.999]
-    var_values = [np.percentile(daily_returns, (1 - c) * 100) * portfolio_value * -1
-                  for c in conf_levels]
-    cvar_values = [np.mean([r for r in daily_returns if r < np.percentile(daily_returns, (1 - c) * 100)])
-                   * portfolio_value * -1
-                   for c in conf_levels]
+    var_values = [np.percentile(daily_returns, (1 - c) * 100) * portfolio_value * -1 for c in conf_levels]
+    cvar_values = [
+        np.mean([r for r in daily_returns if r < np.percentile(daily_returns, (1 - c) * 100)]) * portfolio_value * -1
+        for c in conf_levels
+    ]
 
     # Rolling 30-day VaR
     rolling_var = []
     for i in range(30, n_days):
-        window = daily_returns[i-30:i]
+        window = daily_returns[i - 30 : i]
         rolling_var.append(np.percentile(window, 5) * portfolio_value * -1)
 
     # Greeks simulation (across strikes)
@@ -193,14 +204,15 @@ def section3_risk_metrics():
 
     def bs_delta(K, T):
         from scipy.stats import norm
-        d1 = (np.log(S/K) + (r + 0.5*sigma**2)*T) / (sigma*np.sqrt(T))
+
+        d1 = (np.log(S / K) + (r + 0.5 * sigma**2) * T) / (sigma * np.sqrt(T))
         return norm.cdf(d1)
 
     # Correlation heatmap (factor exposure)
     factors = ["Market", "Size", "Value", "Momentum", "Quality", "Volatility"]
     corr_matrix = np.eye(6)
     for i in range(6):
-        for j in range(i+1, 6):
+        for j in range(i + 1, 6):
             c = rng.uniform(-0.4, 0.7)
             corr_matrix[i, j] = c
             corr_matrix[j, i] = c
@@ -211,8 +223,8 @@ def section3_risk_metrics():
     ax = axes[0, 0]
     x = np.arange(len(conf_levels))
     w = 0.35
-    bars1 = ax.bar(x - w/2, var_values, w, label="VaR", color="#1565C0", alpha=0.8)
-    bars2 = ax.bar(x + w/2, cvar_values, w, label="CVaR (ES)", color="#B71C1C", alpha=0.8)
+    ax.bar(x - w / 2, var_values, w, label="VaR", color="#1565C0", alpha=0.8)
+    ax.bar(x + w / 2, cvar_values, w, label="CVaR (ES)", color="#B71C1C", alpha=0.8)
     ax.set_xticks(x)
     ax.set_xticklabels([f"{c*100:.1f}%" for c in conf_levels])
     ax.set_xlabel("Confidence Level")
@@ -223,8 +235,7 @@ def section3_risk_metrics():
 
     ax = axes[0, 1]
     ax.plot(range(30, n_days), rolling_var, color="#7B1FA2", lw=1.5)
-    ax.fill_between(range(30, n_days), rolling_var,
-                    color="#7B1FA2", alpha=0.2)
+    ax.fill_between(range(30, n_days), rolling_var, color="#7B1FA2", alpha=0.2)
     ax.set_xlabel("Trading Day")
     ax.set_ylabel("30-Day Rolling VaR (USD at 95%)")
     ax.set_title("Rolling Value-at-Risk")
@@ -249,8 +260,15 @@ def section3_risk_metrics():
     ax.set_yticklabels(factors)
     for i in range(6):
         for j in range(6):
-            ax.text(j, i, f"{corr_matrix[i,j]:.2f}", ha="center", va="center",
-                    fontsize=8, color="black" if abs(corr_matrix[i,j]) < 0.6 else "white")
+            ax.text(
+                j,
+                i,
+                f"{corr_matrix[i,j]:.2f}",
+                ha="center",
+                va="center",
+                fontsize=8,
+                color="black" if abs(corr_matrix[i, j]) < 0.6 else "white",
+            )
     plt.colorbar(im, ax=ax)
     ax.set_title("Factor Correlation Matrix")
 
@@ -263,6 +281,7 @@ def section3_risk_metrics():
 # ─────────────────────────────────────────────
 # SECTION 4 — Backtest Walk-Forward & Monte Carlo
 # ─────────────────────────────────────────────
+
 
 def section4_backtest():
     # Walk-forward windows
@@ -281,7 +300,7 @@ def section4_backtest():
     paths[:, 0] = initial_capital
     for t in range(1, n_steps):
         returns = rng.normal(mu, sigma_daily, n_paths)
-        paths[:, t] = paths[:, t-1] * (1 + returns)
+        paths[:, t] = paths[:, t - 1] * (1 + returns)
 
     # Rolling IS vs OOS
     window_labels = [f"W{i+1}" for i in range(n_windows)]
@@ -328,8 +347,9 @@ def section4_backtest():
     ax.plot(lims, lims, "r--", lw=1.5, label="Perfect overfitting line (IS=OOS)")
     m, b, r, p, se = stats.linregress(is_sharpe, oos_sharpe)
     xs = np.array(lims)
-    ax.plot(xs, m*xs+b, "b-", lw=1.5, label=f"Fit: r={r:.2f}")
-    ax.set_xlim(lims); ax.set_ylim(lims)
+    ax.plot(xs, m * xs + b, "b-", lw=1.5, label=f"Fit: r={r:.2f}")
+    ax.set_xlim(lims)
+    ax.set_ylim(lims)
     ax.set_xlabel("In-Sample Sharpe")
     ax.set_ylabel("Out-of-Sample Sharpe")
     ax.set_title("IS vs OOS Correlation")
@@ -356,6 +376,7 @@ def section4_backtest():
 # SECTION 5 — Execution Quality & Slippage
 # ─────────────────────────────────────────────
 
+
 def section5_execution_quality():
     brokers = ["Broker A", "Broker B", "Broker C", "DMA", "Smart-Route", "Dark-Pool"]
     avg_slippage_bps = [3.2, 4.8, 2.1, 1.4, 2.8, 1.9]
@@ -365,8 +386,8 @@ def section5_execution_quality():
 
     # Intraday slippage by hour
     hours = np.arange(9.5, 16.5, 0.5)
-    open_slippage = 4.5 + 3.0 * np.exp(-0.5*((hours - 9.5)/0.5)**2) + rng.normal(0, 0.3, len(hours))
-    close_slippage = 3.8 + 2.4 * np.exp(-0.5*((hours - 15.8)/0.4)**2) + rng.normal(0, 0.3, len(hours))
+    open_slippage = 4.5 + 3.0 * np.exp(-0.5 * ((hours - 9.5) / 0.5) ** 2) + rng.normal(0, 0.3, len(hours))
+    close_slippage = 3.8 + 2.4 * np.exp(-0.5 * ((hours - 15.8) / 0.4) ** 2) + rng.normal(0, 0.3, len(hours))
 
     # Latency distribution
     latency_dist = {
@@ -380,13 +401,12 @@ def section5_execution_quality():
     fig.suptitle("Execution Quality & Slippage Analysis", fontsize=14, fontweight="bold")
 
     ax = axes[0, 0]
-    colors = plt.cm.Blues(np.linspace(0.4, 0.9, len(brokers)))
-    scatter = ax.scatter(latency_ms, avg_slippage_bps,
-                         s=[q * 200 for q in fill_quality],
-                         c=monthly_cost_k, cmap="YlOrRd", zorder=3)
+    plt.cm.Blues(np.linspace(0.4, 0.9, len(brokers)))
+    scatter = ax.scatter(
+        latency_ms, avg_slippage_bps, s=[q * 200 for q in fill_quality], c=monthly_cost_k, cmap="YlOrRd", zorder=3
+    )
     for i, b in enumerate(brokers):
-        ax.annotate(b, (latency_ms[i], avg_slippage_bps[i]),
-                    textcoords="offset points", xytext=(6, 4), fontsize=8)
+        ax.annotate(b, (latency_ms[i], avg_slippage_bps[i]), textcoords="offset points", xytext=(6, 4), fontsize=8)
     plt.colorbar(scatter, ax=ax, label="Monthly Cost ($k)")
     ax.set_xlabel("Average Latency (ms)")
     ax.set_ylabel("Average Slippage (bps)")
@@ -410,7 +430,7 @@ def section5_execution_quality():
     for name, dist in latency_dist.items():
         all_latencies.append(dist)
         labels.append(name)
-    bp = ax.violinplot(all_latencies, positions=range(len(labels)), showmedians=True)
+    ax.violinplot(all_latencies, positions=range(len(labels)), showmedians=True)
     ax.set_xticks(range(len(labels)))
     ax.set_xticklabels(labels)
     ax.set_ylabel("Latency (ms)")
@@ -422,10 +442,15 @@ def section5_execution_quality():
     monthly_slippage_cost = 120 + 15 * rng.normal(0, 1, 12)
     monthly_market_impact = 85 + 12 * rng.normal(0, 1, 12)
     monthly_commissions = 45 * np.ones(12) + rng.normal(0, 3, 12)
-    ax.stackplot(months,
-                 monthly_commissions, monthly_market_impact, monthly_slippage_cost,
-                 labels=["Commissions", "Market Impact", "Slippage"],
-                 colors=["#4CAF50", "#FF9800", "#F44336"], alpha=0.85)
+    ax.stackplot(
+        months,
+        monthly_commissions,
+        monthly_market_impact,
+        monthly_slippage_cost,
+        labels=["Commissions", "Market Impact", "Slippage"],
+        colors=["#4CAF50", "#FF9800", "#F44336"],
+        alpha=0.85,
+    )
     ax.set_xlabel("Month")
     ax.set_ylabel("Execution Cost ($k)")
     ax.set_title("Monthly Execution Cost Breakdown")
@@ -442,6 +467,7 @@ def section5_execution_quality():
 # SECTION 6 — Portfolio Optimisation (Markowitz)
 # ─────────────────────────────────────────────
 
+
 def section6_portfolio_optimisation():
     assets = ["SPY", "QQQ", "GLD", "TLT", "BTC", "REIT", "EM-EQ", "HY-Bonds"]
     n = len(assets)
@@ -452,7 +478,7 @@ def section6_portfolio_optimisation():
     A = rng.normal(0, 1, (n, n))
     cov_matrix = A @ A.T / n
     cov_matrix += np.diag(rng.uniform(0.01, 0.06, n))  # Add idiosyncratic risk
-    std_devs = np.sqrt(np.diag(cov_matrix))
+    np.sqrt(np.diag(cov_matrix))
 
     # Efficient frontier via random portfolios
     n_portfolios = 8000
@@ -484,13 +510,20 @@ def section6_portfolio_optimisation():
     fig.suptitle("Portfolio Optimisation — Markowitz Framework", fontsize=14, fontweight="bold")
 
     ax = axes[0, 0]
-    sc = ax.scatter(port_vols, port_returns, c=port_sharpe, cmap="plasma",
-                    s=2, alpha=0.5)
+    sc = ax.scatter(port_vols, port_returns, c=port_sharpe, cmap="plasma", s=2, alpha=0.5)
     plt.colorbar(sc, ax=ax, label="Sharpe Ratio")
-    ax.scatter(port_vols[max_sharpe_idx], port_returns[max_sharpe_idx],
-               color="red", s=200, zorder=5, marker="*", label="Max Sharpe")
-    ax.scatter(port_vols[min_vol_idx], port_returns[min_vol_idx],
-               color="lime", s=150, zorder=5, marker="D", label="Min Vol")
+    ax.scatter(
+        port_vols[max_sharpe_idx],
+        port_returns[max_sharpe_idx],
+        color="red",
+        s=200,
+        zorder=5,
+        marker="*",
+        label="Max Sharpe",
+    )
+    ax.scatter(
+        port_vols[min_vol_idx], port_returns[min_vol_idx], color="lime", s=150, zorder=5, marker="D", label="Min Vol"
+    )
     ax.set_xlabel("Portfolio Volatility (σ)")
     ax.set_ylabel("Expected Return")
     ax.set_title("Efficient Frontier (8,000 random portfolios)")
@@ -500,8 +533,8 @@ def section6_portfolio_optimisation():
     ax = axes[0, 1]
     x_pos = np.arange(n)
     w = 0.35
-    ax.bar(x_pos - w/2, current_weights * 100, w, label="Current", color="#90CAF9", alpha=0.85)
-    ax.bar(x_pos + w/2, optimal_weights * 100, w, label="Optimal (Max Sharpe)", color="#1565C0", alpha=0.85)
+    ax.bar(x_pos - w / 2, current_weights * 100, w, label="Current", color="#90CAF9", alpha=0.85)
+    ax.bar(x_pos + w / 2, optimal_weights * 100, w, label="Optimal (Max Sharpe)", color="#1565C0", alpha=0.85)
     ax.set_xticks(x_pos)
     ax.set_xticklabels(assets, rotation=30, ha="right")
     ax.set_ylabel("Allocation (%)")
@@ -511,9 +544,14 @@ def section6_portfolio_optimisation():
 
     ax = axes[1, 0]
     wedge_colors = plt.cm.Set3(np.linspace(0, 1, n))
-    wedges, texts, autotexts = ax.pie(optimal_weights * 100, labels=assets,
-                                       autopct="%1.1f%%", colors=wedge_colors,
-                                       startangle=90, textprops={"fontsize": 8})
+    wedges, texts, autotexts = ax.pie(
+        optimal_weights * 100,
+        labels=assets,
+        autopct="%1.1f%%",
+        colors=wedge_colors,
+        startangle=90,
+        textprops={"fontsize": 8},
+    )
     ax.set_title(f"Optimal Portfolio Allocation\n(Sharpe={port_sharpe[max_sharpe_idx]:.2f})")
 
     ax = axes[1, 1]

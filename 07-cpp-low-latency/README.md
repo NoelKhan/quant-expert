@@ -1,87 +1,46 @@
-# C++ Low-Latency Trading Library
+# C++ low-latency building blocks
 
-Ultra-low latency trading components implemented in modern C++20.
+Header-only C++20 teaching versions of three pieces of a trading system:
 
-## Overview
+- `include/orderbook/orderbook.hpp`: a limit order book with price-time priority, limit and
+  market orders, cancels and a best bid/offer. Prices are fixed-point integers (price x 10000).
+- `include/lockfree/spsc_queue.hpp`: a single-producer single-consumer ring buffer with
+  cache-line-padded atomics, plus a batch variant.
+- `include/lockfree/memory_pool.hpp`: a fixed-size pre-allocated object pool.
 
-This project focuses on performance-critical components:
+Educational only: no networking, no exchange connectivity, nothing that places real orders.
 
-- Lock-free data structures
-- SPSC/MPMC queues
-- Order book implementation
-- Matching engine
-- Network I/O optimization
+## Build and test
 
-## Features
-
-### Core Components
-
-- **Lock-free Queue**: SPSC queue with cache-line optimization
-- **Order Book**: L3 order book with O(1) best bid/ask
-- **Matching Engine**: Price-time priority matching
-- **Memory Pool**: Pre-allocated memory for zero-allocation trading
-
-### Performance Techniques
-
-- Cache-line alignment
-- Branch prediction hints
-- Prefetching
-- SIMD operations
-- Kernel bypass (DPDK concepts)
-
-## Building
+Without CMake:
 
 ```bash
-# Using CMake
-mkdir build && cd build
-cmake -DCMAKE_BUILD_TYPE=Release ..
-make -j$(nproc)
-
-# Run tests
-./tests/run_tests
-
-# Run benchmarks
-./bench/run_benchmarks
+c++ -std=c++20 -O2 -Wall -Wextra -pthread -I include tests/test_lowlatency.cpp -o test_lowlatency
+./test_lowlatency                       # cpp tests: 5 passed
+c++ -std=c++20 -O2 -pthread -I include src/orderbook_demo.cpp -o orderbook_demo && ./orderbook_demo
 ```
 
-## Requirements
+With CMake 3.20+:
 
-- C++20 compatible compiler (GCC 11+, Clang 13+)
-- CMake 3.20+
-- Google Test (optional, for testing)
-- Google Benchmark (optional, for benchmarks)
-
-## Project Structure
-
-```
-07-cpp-low-latency/
-├── include/
-│   ├── lockfree/       # Lock-free data structures
-│   ├── orderbook/      # Order book implementation
-│   ├── matching/       # Matching engine
-│   └── network/        # Network utilities
-├── src/
-├── tests/
-├── bench/
-└── CMakeLists.txt
+```bash
+cmake -S . -B build && cmake --build build && ctest --test-dir build
 ```
 
-## Example Usage
+The repository's `ci/run.sh` builds and runs the tests and both demos.
+
+## Example
 
 ```cpp
-#include "lockfree/spsc_queue.hpp"
 #include "orderbook/orderbook.hpp"
+using namespace quant;
 
-// Lock-free queue
-quant::SPSCQueue<Order, 1024> queue;
-queue.push(Order{...});
-
-// Order book
-quant::OrderBook book("AAPL");
-book.addOrder(Order::buy(100, 150.00));
-auto [bid, ask] = book.getBBO();
+OrderBook book("DEMO");
+book.addOrder(Order::buy(1'500'000, 100));   // 150.00 x 100
+book.addOrder(Order::sell(1'501'000, 50));   // 150.10 x 50
+auto bbo = book.getBBO();                    // bid 150.00, ask 150.10
 ```
 
-## License
+## Limits
 
-MIT License
+- No benchmarks yet, and the latency claims of real systems are not measured here.
+- The order book uses `std::map` and `std::list`, which allocate; the memory pool is not wired in.

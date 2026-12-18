@@ -2,20 +2,38 @@ name: CI
 
 on:
   push:
-    branches: [ main, develop ]
+    branches: [main]
   pull_request:
-    branches: [ main, develop ]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
 
 jobs:
-  build:
+  check:
+    name: Lint, test and C++ (Python ${{ matrix.python }})
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.10', '3.12']
     steps:
-    - uses: actions/checkout@v4
-    - name: Run checks
-      run: |
-        echo "Build checks..."
-        [ -f Makefile ] && make build || true
-        [ -f Makefile ] && make test || true
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - run: bash ci/run.sh --fast
+        env:
+          QE_BASE_PYTHON: python
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ci-report-py${{ matrix.python }}
+          path: .data/ci/
+          include-hidden-files: true
+          if-no-files-found: warn

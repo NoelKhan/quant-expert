@@ -38,7 +38,7 @@ This project covers:
 
 ```bash
 cd 10-fixed-income
-pip install -r requirements.txt
+pip install -r ../requirements.txt
 python -m src.bonds
 ```
 

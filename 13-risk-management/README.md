@@ -43,5 +43,5 @@ Enterprise-grade risk management:
 
 ```bash
 cd 13-risk-management
-pip install -r requirements.txt
+pip install -r ../requirements.txt
 ```

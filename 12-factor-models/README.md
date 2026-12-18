@@ -38,7 +38,7 @@ Factor investing and factor-based risk analysis:
 
 ```bash
 cd 12-factor-models
-pip install -r requirements.txt
+pip install -r ../requirements.txt
 ```
 
 ## Project Structure

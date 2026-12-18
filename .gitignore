@@ -62,3 +62,6 @@ dist/
 # Local env and CI output
 .venv/
 .data/
+
+# Demo plots
+*.png

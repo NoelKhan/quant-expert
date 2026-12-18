@@ -38,7 +38,7 @@ Cryptocurrency markets have unique characteristics:
 
 ```bash
 cd 11-cryptocurrency-analysis
-pip install -r requirements.txt
+pip install -r ../requirements.txt
 python -m src.market_data
 ```
 
