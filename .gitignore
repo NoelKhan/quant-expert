@@ -58,3 +58,7 @@ logs/
 # Build
 build/
 dist/
+
+# Local env and CI output
+.venv/
+.data/

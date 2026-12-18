@@ -6,7 +6,7 @@ from quant_core.pricing.binomial import BinomialTree
 
 __all__ = [
     "BlackScholes",
-    "MonteCarloPricer", 
+    "MonteCarloPricer",
     "BinomialTree",
     "price_option_surface",
 ]
