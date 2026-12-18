@@ -7,7 +7,6 @@
  * Features:
  * - O(1) best bid/ask access
  * - O(log n) order insertion/deletion
- * - Memory pooled allocations
  * - Cache-friendly data layout
  */
 
@@ -259,7 +258,7 @@ namespace quant
 
             if (!bids_.empty())
             {
-                const auto &best_bid = bids_.rbegin()->second;
+                const auto &best_bid = bids_.begin()->second; // bids_ is highest-first
                 bbo.bid_price = best_bid.price;
                 bbo.bid_size = best_bid.total_quantity;
             }
@@ -365,7 +364,7 @@ namespace quant
             }
             if (order.side == Side::Sell && !bids_.empty())
             {
-                return order.price <= bids_.rbegin()->first;
+                return order.price <= bids_.begin()->first;
             }
             return false;
         }
@@ -405,21 +404,17 @@ namespace quant
         {
             while (order.remaining() > 0 && !bids_.empty())
             {
-                auto it = bids_.rbegin();
+                auto it = bids_.begin(); // highest bid first
                 if (order.type == OrderType::Limit && order.price > it->first)
                 {
                     break;
                 }
 
-                // Convert reverse iterator for erasure
-                auto fwd_it = std::next(it).base();
-                --fwd_it;
+                matchAtLevel(order, it->second, Side::Sell);
 
-                matchAtLevel(order, fwd_it->second, Side::Sell);
-
-                if (fwd_it->second.empty())
+                if (it->second.empty())
                 {
-                    bids_.erase(fwd_it);
+                    bids_.erase(it);
                 }
             }
         }

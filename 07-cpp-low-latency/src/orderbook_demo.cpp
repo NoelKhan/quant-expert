@@ -6,6 +6,7 @@
 #include "orderbook/orderbook.hpp"
 #include <iostream>
 #include <iomanip>
+#include <cmath>
 
 using namespace quant;
 
@@ -18,7 +19,7 @@ double toDouble(Price p)
 // Convert double to fixed-point price
 Price toPrice(double p)
 {
-    return static_cast<Price>(p * 10000.0);
+    return static_cast<Price>(std::llround(p * 10000.0)); // 149.95 * 1e4 is 1499499.99...
 }
 
 int main()
